@@ -12,7 +12,7 @@ int main() {
     std::getline(std::cin, command);
 
     if (command.substr(0, 5) == "echo ") {
-        std::cout << "\n"<<command.substr(5) << std::endl;
+        std::cout <<command.substr(5) << std::endl;
     }
     else if (command == "exit") {
         break;
