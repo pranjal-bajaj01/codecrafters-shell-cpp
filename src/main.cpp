@@ -6,7 +6,9 @@ int main() {
   std::cout << std::unitbuf;
   std::cerr << std::unitbuf;
   std::string command;
+ while(1){ 
 std::cout << "$ ";
 std::getline(std::cin, command);
 std::cout << command << ": command not found";
+ }
 }
