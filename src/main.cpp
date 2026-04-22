@@ -9,8 +9,10 @@ int main() {
  while(1){ 
 std::cout << "$ ";
 std::getline(std::cin, command);
-if(command=="exit") break;
-std::cout << command << ": command not found\n";
-
+if (input.substr(0, 5) == "echo ") {
+    std::cout << input.substr(5) << std::endl;
+}
+else if(command=="exit") break;
+else std::cout << command << ": command not found\n";
  }
 }
