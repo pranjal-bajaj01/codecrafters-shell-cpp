@@ -10,19 +10,21 @@ int main() {
   while (1) { 
     std::cout << "$ ";
     std::getline(std::cin, command);
-    if(command.substr(0,5)=="type ")
-    {
-      if(command.substr(5)== "echo "|| "exit " || "type ")
-      {
-        std::cout <<command.substr(5)<<" is a shell builtin" << std::endl;
-      }
-      else std::cout <<command.substr(5)<<": not found" << std::endl;
+
+    if (command.rfind("type ", 0) == 0) {
+        std::string arg = command.substr(5);
+
+        if (arg == "echo" || arg == "exit" || arg == "type") {
+            std::cout << arg << " is a shell builtin" << std::endl;
+        } else {
+            std::cout << arg << ": not found" << std::endl;
+        }
     }
     else if (command == "exit") {
         break;
     }
-    if (command.substr(0, 5) == "echo ") {
-        std::cout <<command.substr(5) << std::endl;
+    else if (command.rfind("echo ", 0) == 0) {
+        std::cout << command.substr(5) << std::endl;
     }
     else {
         std::cout << command << ": command not found\n";
