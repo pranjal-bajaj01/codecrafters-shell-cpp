@@ -9,7 +9,8 @@ int main() {
  while(1){ 
 std::cout << "$ ";
 std::getline(std::cin, command);
-std::cout << command << ": command not found\n";
 if(command=="exit") break;
+std::cout << command << ": command not found\n";
+
  }
 }
